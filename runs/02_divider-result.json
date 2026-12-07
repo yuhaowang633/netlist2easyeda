@@ -1,0 +1,63 @@
+{
+  "case": "02_divider",
+  "ok": true,
+  "elapsed_s": 15.0,
+  "project": {
+    "uuid": "c81de3f1e16d9944bcc28c606c01cf76fc050be75b967a397f05274f7da6e565",
+    "name": "N2E 02_divider 1796633030420",
+    "schematic": "Schematic2",
+    "page": "P1",
+    "kept": false
+  },
+  "components": [
+    {
+      "ref": "R1",
+      "lcsc": "C25804",
+      "primitiveId": "10938dd4a5fe1619"
+    },
+    {
+      "ref": "R2",
+      "lcsc": "C25804",
+      "primitiveId": "12a945500acc6f74"
+    },
+    {
+      "ref": "R3",
+      "lcsc": "C25804",
+      "primitiveId": "37b43ba9ff1b402a"
+    }
+  ],
+  "expected_nets": {
+    "VCC": [
+      "R1-1"
+    ],
+    "MID1": [
+      "R1-2",
+      "R2-1"
+    ],
+    "MID2": [
+      "R2-2",
+      "R3-1"
+    ],
+    "GND": [
+      "R3-2"
+    ]
+  },
+  "actual_nets": {
+    "MID1": [
+      "R1-2",
+      "R2-1"
+    ],
+    "VCC": [
+      "R1-1"
+    ],
+    "MID2": [
+      "R2-2",
+      "R3-1"
+    ],
+    "GND": [
+      "R3-2"
+    ]
+  },
+  "problems": [],
+  "pin_failures": []
+}

@@ -1,0 +1,12 @@
+{
+  "name": "01_series",
+  "components": [
+    { "ref": "R1", "lcsc": "C25804", "x": 0, "y": 0 },
+    { "ref": "R2", "lcsc": "C25804", "x": 80, "y": 0 }
+  ],
+  "nets": [
+    { "name": "A", "pins": ["R1.1"] },
+    { "name": "MID", "pins": ["R1.2", "R2.1"] },
+    { "name": "B", "pins": ["R2.2"] }
+  ]
+}

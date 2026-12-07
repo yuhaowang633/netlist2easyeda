@@ -1,0 +1,50 @@
+{
+  "case": "01_series",
+  "ok": true,
+  "elapsed_s": 15.0,
+  "project": {
+    "uuid": "ade6caa6a5626d9cc907f127b83e4a490588e5695db3870240507c54b1dea283",
+    "name": "N2E 01_series 1796633015449",
+    "schematic": "Schematic2",
+    "page": "P1",
+    "kept": false
+  },
+  "components": [
+    {
+      "ref": "R1",
+      "lcsc": "C25804",
+      "primitiveId": "5b2f3eada4cdec8c"
+    },
+    {
+      "ref": "R2",
+      "lcsc": "C25804",
+      "primitiveId": "6ea3a5c70cea54bc"
+    }
+  ],
+  "expected_nets": {
+    "A": [
+      "R1-1"
+    ],
+    "MID": [
+      "R1-2",
+      "R2-1"
+    ],
+    "B": [
+      "R2-2"
+    ]
+  },
+  "actual_nets": {
+    "MID": [
+      "R1-2",
+      "R2-1"
+    ],
+    "A": [
+      "R1-1"
+    ],
+    "B": [
+      "R2-2"
+    ]
+  },
+  "problems": [],
+  "pin_failures": []
+}

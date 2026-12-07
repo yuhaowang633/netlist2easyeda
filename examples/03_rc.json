@@ -1,0 +1,12 @@
+{
+  "name": "03_rc",
+  "components": [
+    { "ref": "R1", "lcsc": "C25804", "x": 0, "y": 0 },
+    { "ref": "C1", "lcsc": "C15849", "x": 80, "y": 0 }
+  ],
+  "nets": [
+    { "name": "IN", "pins": ["R1.1"] },
+    { "name": "OUT", "pins": ["R1.2", "C1.1"] },
+    { "name": "GND", "pins": ["C1.2"] }
+  ]
+}

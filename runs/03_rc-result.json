@@ -1,0 +1,50 @@
+{
+  "case": "03_rc",
+  "ok": true,
+  "elapsed_s": 14.9,
+  "project": {
+    "uuid": "96bf5be191837bfba3432c3969faabc7d158074b80682a12f1ce01d3565cf12d",
+    "name": "N2E 03_rc 1796633045459",
+    "schematic": "Schematic2",
+    "page": "P1",
+    "kept": false
+  },
+  "components": [
+    {
+      "ref": "R1",
+      "lcsc": "C25804",
+      "primitiveId": "b27c2d0650a3b984"
+    },
+    {
+      "ref": "C1",
+      "lcsc": "C15849",
+      "primitiveId": "b487b7c1685f248c"
+    }
+  ],
+  "expected_nets": {
+    "IN": [
+      "R1-1"
+    ],
+    "OUT": [
+      "C1-1",
+      "R1-2"
+    ],
+    "GND": [
+      "C1-2"
+    ]
+  },
+  "actual_nets": {
+    "OUT": [
+      "C1-1",
+      "R1-2"
+    ],
+    "IN": [
+      "R1-1"
+    ],
+    "GND": [
+      "C1-2"
+    ]
+  },
+  "problems": [],
+  "pin_failures": []
+}
