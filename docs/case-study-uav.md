@@ -69,12 +69,41 @@ minimal examples, because it depends on the board's private netlist model.
 The important reusable lessons are implemented in `n2e.py` and documented
 here.
 
+## BOM / LCSC review (2026-12-07)
+
+The first generated project used 24 approximate part numbers. Every draft code
+was then resolved with `lib_Device.getByLcscIds` against the editor library
+and the generator's part tables were corrected. The regenerated project still
+exports 106/106 nets with 0 differences.
+
+Real defects the review caught:
+
+1. **Safety-switch connector was the wrong size.** `J10` mapped to
+   `C54950602`, which is a 2.54 mm **4-pin** header; the netlist has a 2-pin
+   switch. Replaced with `C189893` (SM02B-GHS-TB, JST GH 1.25 2P), the same
+   connector family as J1–J12.
+2. **Blue and red LEDs shared one code.** Both used the red part
+   `C965799`; blue now uses `C965807`.
+3. Ten capacitors, three inductors, three diodes and the buzzer had been
+   falling back to placeholder codes or wrong values (e.g. 10 µF 1206 mapped
+   to `C5137565`, a 0603 part). All resolved to package-correct parts:
+   `C13585` 10 µF 1206 25 V, `C89632` 10 µF 1206 50 V, `C15850` 10 µF 0805,
+   `C12891` 22 µF 1206, `C163508` 1 nF, `C43314` 100 µF radial,
+   `C9900004272` 470 µF 35 V SMD, `C149584` 10 µH, `C9900026809` 2.2 µH,
+   `C88976` 600 Ω ferrite, `C2090379` 0.5 mΩ 2512, `C511853` SS54,
+   `C5119706` SS34, `C7544821` 5 V buzzer.
+
+Remaining caveats are footprint-level, not connectivity-level: the 470 µF
+bulk capacitor is now an SMD electrolytic (was radial RAD8), and the 10 µH
+inductor's current rating must be confirmed ≥5 A against its datasheet.
+
 ## Caveat
 
-This generated project is a **schematic draft**: 24 power-module parts use
-approximate LCSC choices pending BOM review. Connectivity is verified; part
-selection is not.
+The regenerated project is a connectivity-verified schematic with reviewed
+part numbers. The 8 entries still listed as "draft" by the generator are a
+heuristic flag for codes not in the curated table (all `C99…`/8-digit codes,
+each individually verified present in the library) — not unverified parts.
 
 ## Generated project
 
-`Documents/LCEDA-Pro/projects/飞控_AI生成 1796634568602/`
+`Documents/LCEDA-Pro/projects/飞控_AI生成 1796636929582/`
