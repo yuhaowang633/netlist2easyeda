@@ -121,10 +121,12 @@ Two API findings came out of this pass:
   are in the synced `.esch2` source; the generator parses them from disk after
   `waitForPersistReady` and performs the swap in a second `invoke`.
 
-Result: all six pages are A3, every component and label sits inside the
-frame, and the netlist diff stays at 106/106 after the relayout (coordinates
-only; no component or net changed). Only cosmetic gap: the A3 frame symbol
-leaves the title block's “Size” cell blank.
+Result: every page's components and labels sit inside its frame — five A3
+sheets and the MCU page (P2) promoted to A2 because its top/bottom pin
+labels need the extra vertical room — and the netlist diff stays at 106/106
+after the relayout (coordinates only; no component or net changed). Only
+cosmetic gap: the A3/A2 frame symbols leave the title block's “Size” cell
+blank.
 
 ## Caveat
 
