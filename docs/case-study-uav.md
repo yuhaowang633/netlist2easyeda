@@ -97,6 +97,35 @@ Remaining caveats are footprint-level, not connectivity-level: the 470 µF
 bulk capacitor is now an SMD electrolytic (was radial RAD8), and the 10 µH
 inductor's current rating must be confirmed ≥5 A against its datasheet.
 
+## Layout pass (2026-12-07)
+
+The first project placed parts on a fixed 700×500 grid. On an A4 sheet that
+made the drawing ~70 inches tall: at 9 % zoom the components collapsed into
+a line of dots outside the title-block frame. The generator now lays out
+each page from real symbol geometry:
+
+1. Read `lib_Symbol.getGeometry` for every device: `fullBBox` plus pin sides.
+2. Shelf-pack each page: reserved width = bbox + 2×(stub + longest net-label
+   text), with extra vertical room for parts that have top/bottom pins
+   (their labels render vertically).
+3. Export each page to PNG (`sch_ManufactureData.getPngFile`) and inspect.
+
+Two API findings came out of this pass:
+
+- **`modifySchematicPageTitleBlock` with the `Size` key is a silent no-op in
+  the offline/headless path.** The page frame is actually a title-block
+  device (`Drawing-Symbol_A4`); the reliable way to change paper size is to
+  remove that component and add `Drawing-Symbol_A3` (or A2) at (0, 0), then
+  hide the auto-assigned designator with `updateAttribute`.
+- Frame components are not listed by the Source API, but their primitive ids
+  are in the synced `.esch2` source; the generator parses them from disk after
+  `waitForPersistReady` and performs the swap in a second `invoke`.
+
+Result: all six pages are A3, every component and label sits inside the
+frame, and the netlist diff stays at 106/106 after the relayout (coordinates
+only; no component or net changed). Only cosmetic gap: the A3 frame symbol
+leaves the title block's “Size” cell blank.
+
 ## Caveat
 
 The regenerated project is a connectivity-verified schematic with reviewed
@@ -106,4 +135,4 @@ each individually verified present in the library) — not unverified parts.
 
 ## Generated project
 
-`Documents/LCEDA-Pro/projects/飞控_AI生成 1796636929582/`
+`Documents/LCEDA-Pro/projects/飞控_AI生成 1796638717674/`
